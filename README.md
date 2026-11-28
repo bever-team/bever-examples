@@ -11,6 +11,7 @@ Complete [Bever](https://bever.dev) models, each with a short explanation of wha
 | [personal-notes](personal-notes) | Private records: everyone sees only their own notes |
 | [product-catalog](product-catalog) | A public catalog that anyone can browse and signed-in staff edit inline |
 | [help-desk](help-desk) | Pickers that differ from reading, a named picker, a modal picker, and a role |
+| [expense-claims](expense-claims) | A state field with named transitions: submit, approve, reject, and pay, each by its own people |
 
 ## Run an example
 

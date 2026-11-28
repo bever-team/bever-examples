@@ -1,0 +1,56 @@
+# Expense claims: employees file claims, Finance approves and pays them.
+# - Status is a state: it starts at Draft and changes only through the named transitions below.
+# - Each transition says who may make it: the employee submits, Finance decides and pays.
+Identity
+    Registration Enabled
+
+Role Finance
+
+Entity Claim
+    Field Title Text(200)
+    Field Employee -> Identity
+    Field Amount Money
+    Field SpentOn Date
+    Field Status State(Draft, Submitted, Approved, Rejected, Paid) = Draft
+
+    Rule Amount != Null And Amount > 0 "Amount must be positive"
+    Rule Not (SpentOn > Today) "The expense cannot be in the future"
+
+    Present
+        Listing
+            Fields Title, Employee, Amount, Status
+        Creating
+            Fields Title, Employee, Amount, SpentOn
+        Actions
+            Submit
+                Label "Submit for approval"
+                Emphasis Primary
+            Reject
+                Confirm "Reject this claim? The employee can fix and resubmit it."
+
+Action Create Claim
+    By Employee
+
+Action Read Claim
+    By Employee
+    By Finance
+    OrderBy SpentOn Desc
+
+Action Update, Delete Claim
+    By Employee
+
+Action Submit Claim
+    Transition Status Draft, Rejected -> Submitted
+    By Employee
+
+Action Approve Claim
+    Transition Status Submitted -> Approved
+    By Finance
+
+Action Reject Claim
+    Transition Status Submitted -> Rejected
+    By Finance
+
+Action Pay Claim
+    Transition Status Approved -> Paid
+    By Finance
